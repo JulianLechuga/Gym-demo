@@ -1,0 +1,145 @@
+.trainer-section {
+  background-color: var(--bg-dark);
+}
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.trainer-image-container {
+  position: relative;
+}
+
+.trainer-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(100%) contrast(1.2);
+  transition: filter 0.5s ease;
+}
+
+.trainer-image-container:hover .trainer-image {
+  filter: grayscale(0%) contrast(1.1);
+}
+
+.trainer-image-container::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: -20px;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--primary-color);
+  z-index: -1;
+  transition: all 0.3s ease;
+}
+
+.trainer-image-container:hover::after {
+  transform: translate(10px, -10px);
+}
+
+.experience-badge {
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  background-color: var(--primary-color);
+  color: var(--bg-dark);
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.experience-badge .years {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.experience-badge .text {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.trainer-subtitle {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.trainer-bio {
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+  border-left: 4px solid var(--primary-color);
+  padding-left: 20px;
+}
+
+.trainer-bio-secondary {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+.trainer-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.t-stat {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--bg-card);
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.3s ease;
+}
+
+.t-stat:hover {
+  transform: translateX(10px);
+  border-color: rgba(212, 255, 0, 0.3);
+}
+
+.t-stat h4 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.t-stat p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 992px) {
+  .trainer-grid {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+  
+  .trainer-image-container::after {
+    left: 10px;
+    top: 10px;
+  }
+  
+  .experience-badge {
+    bottom: -20px;
+    right: 0;
+    padding: 20px;
+  }
+}

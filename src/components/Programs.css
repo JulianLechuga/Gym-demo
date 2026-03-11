@@ -1,0 +1,105 @@
+.programs-section {
+  background-color: var(--bg-dark-alt);
+  position: relative;
+}
+
+.program-card {
+  background-color: var(--bg-card);
+  padding: 40px 30px;
+  border: 1px solid var(--border-color);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.program-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.program-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(212, 255, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.program-card:hover::before {
+  transform: scaleX(1);
+}
+
+.program-icon-wrapper {
+  color: var(--primary-color);
+  margin-bottom: 24px;
+  display: inline-flex;
+  padding: 16px;
+  background: rgba(212, 255, 0, 0.05);
+  border-radius: 50%;
+  transition: all 0.4s ease;
+}
+
+.program-card:hover .program-icon-wrapper {
+  background: var(--primary-color);
+  color: var(--bg-dark);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.program-title {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  color: var(--text-main);
+}
+
+.program-desc {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+}
+
+.program-features {
+  margin-bottom: 30px;
+}
+
+.program-features li {
+  margin-bottom: 10px;
+  padding-left: 24px;
+  position: relative;
+  color: var(--text-main);
+}
+
+.program-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.program-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+.program-link .arrow {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.program-link:hover .arrow {
+  transform: translateX(5px);
+}
